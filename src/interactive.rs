@@ -570,8 +570,7 @@ impl App {
         )));
         lines.push(Line::from(""));
 
-        if self.result.tls.is_some() {
-            let tls = self.result.tls.as_ref().unwrap();
+        if let Some(tls) = &self.result.tls {
             let status = if tls.valid { "✓" } else { "✗" };
             let color = if tls.valid { Color::Green } else { Color::Red };
             lines.push(Line::from(vec![
@@ -583,8 +582,7 @@ impl App {
             ]));
         }
 
-        if self.result.http.is_some() {
-            let http = self.result.http.as_ref().unwrap();
+        if let Some(http) = &self.result.http {
             lines.push(Line::from(vec![
                 Span::styled("  ✓ ", Style::default().fg(Color::Green)),
                 Span::raw(format!(
@@ -594,8 +592,7 @@ impl App {
             ]));
         }
 
-        if self.result.headers.is_some() {
-            let headers = self.result.headers.as_ref().unwrap();
+        if let Some(headers) = &self.result.headers {
             let issue_count = headers.issues.len();
             let status = if issue_count == 0 { "✓" } else { "!" };
             let color = if issue_count == 0 {
@@ -609,16 +606,14 @@ impl App {
             ]));
         }
 
-        if self.result.latency.is_some() {
-            let latency = self.result.latency.as_ref().unwrap();
+        if let Some(latency) = &self.result.latency {
             lines.push(Line::from(vec![
                 Span::styled("  ✓ ", Style::default().fg(Color::Green)),
                 Span::raw(format!("Latency: {}ms total", latency.total.as_millis())),
             ]));
         }
 
-        if self.result.seo.is_some() {
-            let seo = self.result.seo.as_ref().unwrap();
+        if let Some(seo) = &self.result.seo {
             let color = if seo.score >= 80 {
                 Color::Green
             } else if seo.score >= 60 {
@@ -632,8 +627,7 @@ impl App {
             ]));
         }
 
-        if self.result.aeo.is_some() {
-            let aeo = self.result.aeo.as_ref().unwrap();
+        if let Some(aeo) = &self.result.aeo {
             let color = if aeo.score >= 80 {
                 Color::Green
             } else if aeo.score >= 60 {

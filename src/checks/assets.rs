@@ -643,11 +643,11 @@ fn calculate_type_breakdown(assets: &[AssetInfo]) -> HashMap<String, TypeBreakdo
     }
 
     // Calculate averages
-    for (_, entry) in breakdown.iter_mut() {
+    for (kind, entry) in breakdown.iter_mut() {
         if entry.count > 0 {
             let total_time: u64 = assets
                 .iter()
-                .filter(|a| a.asset_type.to_string() == entry.count.to_string())
+                .filter(|a| a.asset_type.to_string() == *kind)
                 .map(|a| a.load_time_ms)
                 .sum();
             entry.avg_load_time_ms = total_time / entry.count as u64;

@@ -1181,15 +1181,11 @@ fn generate_issues(
 
     // Server version disclosure
     if let Some(ref s) = server {
-        if s.version.is_some() {
+        if let Some(version) = &s.version {
             issues.push(TechStackIssue {
                 severity: Severity::Low,
                 category: "disclosure".to_string(),
-                message: format!(
-                    "Server version disclosed: {} {}",
-                    s.name,
-                    s.version.as_ref().unwrap()
-                ),
+                message: format!("Server version disclosed: {} {}", s.name, version),
             });
         }
     }

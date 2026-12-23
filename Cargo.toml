@@ -35,9 +35,9 @@ tokio = { version = "1.40", features = ["full"] }
 futures = "0.3"
 
 # TLS inspection
-rustls = { version = "0.23", features = ["ring"] }
+rustls = "0.23"
 rustls-native-certs = "0.8"
-tokio-rustls = { version = "0.26", features = ["ring"] }
+tokio-rustls = "0.26"
 webpki-roots = "0.26"
 x509-parser = "0.16"
 
@@ -59,7 +59,6 @@ clap = { version = "4.5", features = ["derive", "env", "color"] }
 
 # Output formatting
 colored = "2.1"
-tabled = "0.16"
 
 # Interactive TUI
 ratatui = "0.29"
@@ -70,7 +69,6 @@ chrono = { version = "0.4", features = ["serde"] }
 
 # Error handling
 anyhow = "1.0"
-thiserror = "2.0"
 
 # HTML parsing (for tech detection)
 scraper = "0.22"

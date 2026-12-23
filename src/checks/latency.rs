@@ -185,7 +185,9 @@ fn build_client_config() -> Result<ClientConfig> {
         let _ = root_store.add(cert);
     }
 
-    let config = ClientConfig::builder()
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+    let config = ClientConfig::builder_with_provider(provider)
+        .with_safe_default_protocol_versions()?
         .with_root_certificates(root_store)
         .with_no_client_auth();
 

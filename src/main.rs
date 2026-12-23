@@ -428,8 +428,8 @@ MORE INFO:
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    // Install the ring crypto provider for rustls
-    rustls::crypto::ring::default_provider()
+    // Install the crypto provider for rustls
+    rustls::crypto::aws_lc_rs::default_provider()
         .install_default()
         .expect("Failed to install rustls crypto provider");
 

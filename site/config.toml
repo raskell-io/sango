@@ -8,13 +8,13 @@ build_search_index = false
 generate_feeds = false
 
 [markdown]
-highlight_code = true
-highlight_theme = "base16-ocean-dark"
+# Zola 0.22 and later: options live in [markdown.highlighting].
+highlighting = { theme = "github-dark" }
 
 [extra]
 mode = "product"
 show_theme_toggle = true
-author = "Raffael Schneider"
+author = { name = "Raffael Schneider" }
 author_url = "https://raskell.io/"
 author_type = "Person"
 keywords = "edge diagnostics, TLS, HTTP, security headers, SEO, AEO, CLI tool"

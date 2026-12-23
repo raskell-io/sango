@@ -707,7 +707,7 @@ fn calculate_third_party_percentage(assets: &[AssetInfo]) -> f32 {
 /// Find slowest assets
 fn find_slowest_assets(assets: &[AssetInfo], n: usize) -> Vec<AssetSummary> {
     let mut sorted: Vec<_> = assets.iter().collect();
-    sorted.sort_by(|a, b| b.load_time_ms.cmp(&a.load_time_ms));
+    sorted.sort_by_key(|x| std::cmp::Reverse(x.load_time_ms));
 
     sorted
         .into_iter()
@@ -724,7 +724,7 @@ fn find_slowest_assets(assets: &[AssetInfo], n: usize) -> Vec<AssetSummary> {
 /// Find largest assets
 fn find_largest_assets(assets: &[AssetInfo], n: usize) -> Vec<AssetSummary> {
     let mut sorted: Vec<_> = assets.iter().collect();
-    sorted.sort_by(|a, b| b.size.cmp(&a.size));
+    sorted.sort_by_key(|x| std::cmp::Reverse(x.size));
 
     sorted
         .into_iter()

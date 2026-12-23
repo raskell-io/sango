@@ -12,7 +12,7 @@ repository = "https://github.com/raskell-io/sango"
 name = "sango"
 version.workspace = true
 edition.workspace = true
-rust-version = "1.75"
+rust-version = "1.88"
 authors = ["Raskell Contributors"]
 license.workspace = true
 repository.workspace = true
@@ -49,9 +49,6 @@ reqwest = { version = "0.12", features = ["rustls-tls", "gzip", "brotli"] }
 hyper = { version = "1.5", features = ["client", "http1", "http2"] }
 hyper-util = { version = "0.1", features = ["client", "client-legacy", "http1", "http2"] }
 http = "1.2"
-
-# DNS
-hickory-resolver = "0.24"
 
 # Serialization
 serde = { version = "1.0", features = ["derive"] }

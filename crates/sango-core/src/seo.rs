@@ -693,7 +693,7 @@ fn generate_issues(
         );
     }
 
-    issues.sort_by(|a, b| b.severity.cmp(&a.severity));
+    issues.sort_by_key(|x| std::cmp::Reverse(x.severity));
     issues
 }
 

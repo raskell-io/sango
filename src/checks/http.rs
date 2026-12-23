@@ -167,7 +167,7 @@ pub async fn check_http(target: &str, timeout: Duration) -> Result<HttpResult> {
     }
 
     // Sort issues by severity
-    issues.sort_by(|a, b| b.severity.cmp(&a.severity));
+    issues.sort_by_key(|x| std::cmp::Reverse(x.severity));
 
     Ok(HttpResult {
         http1_supported,

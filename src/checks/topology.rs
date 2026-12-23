@@ -533,7 +533,7 @@ fn build_site_structure(urls: &[DiscoveredUrl]) -> SiteStructure {
         .map(|(name, count)| PathSegment { name, count })
         .collect();
 
-    paths.sort_by(|a, b| b.count.cmp(&a.count));
+    paths.sort_by_key(|x| std::cmp::Reverse(x.count));
 
     SiteStructure { paths, max_depth }
 }

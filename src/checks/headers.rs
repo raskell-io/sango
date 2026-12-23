@@ -164,7 +164,7 @@ pub async fn check_headers(target: &str, timeout: Duration) -> Result<HeadersRes
     );
 
     // Sort by severity
-    issues.sort_by(|a, b| b.severity.cmp(&a.severity));
+    issues.sort_by_key(|x| std::cmp::Reverse(x.severity));
 
     Ok(HeadersResult {
         hsts,

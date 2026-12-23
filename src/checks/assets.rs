@@ -643,11 +643,11 @@ fn calculate_type_breakdown(assets: &[AssetInfo]) -> HashMap<String, TypeBreakdo
     }
 
     // Calculate averages
-    for (_, entry) in breakdown.iter_mut() {
+    for (kind, entry) in breakdown.iter_mut() {
         if entry.count > 0 {
             let total_time: u64 = assets
                 .iter()
-                .filter(|a| a.asset_type.to_string() == entry.count.to_string())
+                .filter(|a| a.asset_type.to_string() == *kind)
                 .map(|a| a.load_time_ms)
                 .sum();
             entry.avg_load_time_ms = total_time / entry.count as u64;
@@ -707,7 +707,7 @@ fn calculate_third_party_percentage(assets: &[AssetInfo]) -> f32 {
 /// Find slowest assets
 fn find_slowest_assets(assets: &[AssetInfo], n: usize) -> Vec<AssetSummary> {
     let mut sorted: Vec<_> = assets.iter().collect();
-    sorted.sort_by(|a, b| b.load_time_ms.cmp(&a.load_time_ms));
+    sorted.sort_by_key(|x| std::cmp::Reverse(x.load_time_ms));
 
     sorted
         .into_iter()
@@ -724,7 +724,7 @@ fn find_slowest_assets(assets: &[AssetInfo], n: usize) -> Vec<AssetSummary> {
 /// Find largest assets
 fn find_largest_assets(assets: &[AssetInfo], n: usize) -> Vec<AssetSummary> {
     let mut sorted: Vec<_> = assets.iter().collect();
-    sorted.sort_by(|a, b| b.size.cmp(&a.size));
+    sorted.sort_by_key(|x| std::cmp::Reverse(x.size));
 
     sorted
         .into_iter()

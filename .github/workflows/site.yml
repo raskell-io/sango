@@ -4,12 +4,13 @@ name: Site
 on:
   push:
     branches: [main]
-    paths:
+    paths: &paths
       - "site/**"
+      - "web/**"
+      - "crates/sango-core/**"
       - ".github/workflows/site.yml"
   pull_request:
-    paths:
-      - "site/**"
+    paths: *paths
   workflow_dispatch:
 
 permissions:
@@ -27,12 +28,24 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Setup Zola
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Setup Zola and wasm-pack
         uses: taiki-e/install-action@v2
         with:
-          tool: zola@0.23.6
+          tool: zola@0.23.6,wasm-pack@0.13.1
 
-      - name: Build
+      # The demo on the page runs Sango in the browser. These files are not in the repository.
+      - name: Build the demo
+        run: |
+          (cd web && wasm-pack build --target web --release)
+          mkdir -p site/static/wasm
+          cp web/pkg/sango_web.js web/pkg/sango_web_bg.wasm site/static/wasm/
+
+      - name: Build the site
         working-directory: site
         run: zola build
 

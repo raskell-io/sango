@@ -1,10 +1,10 @@
 <div align="center">
 
-<h1 align="center">
-  <img src=".github/static/sango-icon.png" alt="sango icon" width="96" />
-  <br>
-  Sango
-</h1>
+<p align="center">
+  <a href="https://sango.raskell.io">
+    <img src=".github/assets/banner.png" alt="Sango, edge diagnostics: Know your edge before it breaks." width="100%">
+  </a>
+</p>
 
 <p align="center">
   <em>Operator-grade edge diagnostics.</em><br>

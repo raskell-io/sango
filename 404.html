@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" prefix="og: https://ogp.me/ns#">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
 
     
     <title>Page Not Found | Sango</title>
 
     
     
-    <meta name="description" content="Operator-grade edge diagnostics - TLS, HTTP&#x2F;3, security headers, and content intelligence in a single command">
+    <meta name="description" content="Operator-grade edge diagnostics - TLS, HTTP/3, security headers, and content intelligence in a single command">
     
 
     
@@ -37,7 +43,7 @@
     <meta property="og:title" content="Sango">
     
     
-    <meta property="og:description" content="Operator-grade edge diagnostics - TLS, HTTP&#x2F;3, security headers, and content intelligence in a single command">
+    <meta property="og:description" content="Operator-grade edge diagnostics - TLS, HTTP/3, security headers, and content intelligence in a single command">
     
     
     <meta property="og:image" content="https://sango.raskell.io/sango-icon.png">
@@ -58,7 +64,7 @@
     <meta name="twitter:title" content="Sango">
     
     
-    <meta name="twitter:description" content="Operator-grade edge diagnostics - TLS, HTTP&#x2F;3, security headers, and content intelligence in a single command">
+    <meta name="twitter:description" content="Operator-grade edge diagnostics - TLS, HTTP/3, security headers, and content intelligence in a single command">
     
     
     <meta name="twitter:image" content="https://sango.raskell.io/sango-icon.png">
@@ -76,14 +82,31 @@
                 "@id": "https://sango.raskell.io#website",
                 "url": "https://sango.raskell.io",
                 "name": "Sango",
-                "description": "Operator-grade edge diagnostics - TLS, HTTP&#x2F;3, security headers, and content intelligence in a single command",
-                
-                "author": {
-                    "@type": "Person",
-                    "name": "Raffael Schneider"
+                "description": "Operator-grade edge diagnostics - TLS, HTTP/3, security headers, and content intelligence in a single command",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
                 },
-                
-                "inLanguage": "en"
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "https://sango.raskell.io?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "Raffael Schneider",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
             },
             {
                 "@type": "WebPage",
@@ -93,7 +116,7 @@
                 "isPartOf": {
                     "@id": "https://sango.raskell.io#website"
                 },
-                "description": "Operator-grade edge diagnostics - TLS, HTTP&#x2F;3, security headers, and content intelligence in a single command",
+                "description": "Operator-grade edge diagnostics - TLS, HTTP/3, security headers, and content intelligence in a single command",
                 "inLanguage": "en"
                 
                 
@@ -111,8 +134,6 @@
 
     
     
-    <link rel="stylesheet" href="https://sango.raskell.io/syntax-light.css" media="(prefers-color-scheme: light)">
-    <link rel="stylesheet" href="https://sango.raskell.io/syntax-dark.css" media="(prefers-color-scheme: dark)">
     
 
     
@@ -173,6 +194,9 @@
 
 <header class="header" role="banner">
     <div class="header__left">
+        
+        
+
         
         
 
@@ -281,9 +305,13 @@
             
 
             
+            
 
-            <main id="main-content" class="main-content" role="main" aria-label="Main content">
-                
+            
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
 <div class="error-page">
     <div class="error-page__content">
         <h1 class="error-page__code">404</h1>
@@ -331,7 +359,11 @@
 }
 </style>
 
-            </main>
+                </main>
+
+                
+                
+            </div>
 
             
             
@@ -452,6 +484,10 @@
 
     
     
+    
+
+    
+    
     <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m18 15-6-6-6 6"/>
@@ -464,6 +500,8 @@
     
     <script src="https://sango.raskell.io/js/theme.js" defer></script>
     <script src="https://sango.raskell.io/js/navigation.js" defer></script>
+    
+    
     <script src="https://sango.raskell.io/js/code.js" defer></script>
 
     

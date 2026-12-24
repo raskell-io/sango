@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" prefix="og: https://ogp.me/ns#">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
 
     
     <title>Sango - Edge Diagnostics CLI | Sango</title>
@@ -30,6 +36,8 @@
     
     
     <link rel="canonical" href="https://sango.raskell.io/">
+    <link rel="alternate" hreflang="en" href="https://sango.raskell.io/">
+    <link rel="alternate" hreflang="x-default" href="https://sango.raskell.io/">
     
 
     
@@ -82,14 +90,31 @@
                 "@id": "https://sango.raskell.io#website",
                 "url": "https://sango.raskell.io",
                 "name": "Sango",
-                "description": "Operator-grade edge diagnostics - TLS, HTTP&#x2F;3, security headers, and content intelligence in a single command",
-                
-                "author": {
-                    "@type": "Person",
-                    "name": "Raffael Schneider"
+                "description": "Operator-grade edge diagnostics - TLS, HTTP/3, security headers, and content intelligence in a single command",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
                 },
-                
-                "inLanguage": "en"
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "https://sango.raskell.io?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "Raffael Schneider",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
             },
             {
                 "@type": "WebPage",
@@ -117,8 +142,6 @@
 
     
     
-    <link rel="stylesheet" href="https://sango.raskell.io/syntax-light.css" media="(prefers-color-scheme: light)">
-    <link rel="stylesheet" href="https://sango.raskell.io/syntax-dark.css" media="(prefers-color-scheme: dark)">
     
 
     
@@ -168,7 +191,7 @@
     "@type": "SoftwareApplication",
     "name": "Sango",
     "alternateName": "Sango CLI",
-    "description": "Operator-grade edge diagnostics - TLS, HTTP&#x2F;3, security headers, and content intelligence in a single command",
+    "description": "Operator-grade edge diagnostics - TLS, HTTP/3, security headers, and content intelligence in a single command",
     "url": "https://sango.raskell.io",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": ["macOS", "Linux", "Windows"],
@@ -234,7 +257,7 @@
     "@type": "WebSite",
     "name": "Sango",
     "url": "https://sango.raskell.io",
-    "description": "Operator-grade edge diagnostics - TLS, HTTP&#x2F;3, security headers, and content intelligence in a single command",
+    "description": "Operator-grade edge diagnostics - TLS, HTTP/3, security headers, and content intelligence in a single command",
     "publisher": {
         "@id": "https://raskell.io/#person"
     },
@@ -351,6 +374,9 @@
         
 
         
+        
+
+        
         <a href="https://sango.raskell.io" class="header__logo" aria-label="Sango - Go to homepage">
             
             
@@ -449,9 +475,13 @@
             
 
             
+            
 
-            <main id="main-content" class="main-content" role="main" aria-label="Main content">
-                
+            
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
 <!-- Demo Section - Primary Hero -->
 <section class="product-demo" id="demo" aria-labelledby="demo-heading">
     <h1 id="demo-heading" class="product-visually-hidden">Sango - Edge Diagnostics Demo</h1>
@@ -764,7 +794,11 @@
 </section>
 
 
-            </main>
+                </main>
+
+                
+                
+            </div>
 
             
 <footer class="product-footer" role="contentinfo">
@@ -785,13 +819,13 @@
                     <h4>Resources</h4>
                     <a href="#install">Install</a>
                     <a href="#usage">Usage</a>
-                    <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;sango">GitHub</a>
+                    <a href="https://github.com/raskell-io/sango">GitHub</a>
                 </div>
                 <div class="product-footer__col">
                     <h4>Community</h4>
-                    <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;sango/issues">Issues</a>
-                    <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;sango/discussions">Discussions</a>
-                    <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;sango/blob/main/CONTRIBUTING.md">Contributing</a>
+                    <a href="https://github.com/raskell-io/sango/issues">Issues</a>
+                    <a href="https://github.com/raskell-io/sango/discussions">Discussions</a>
+                    <a href="https://github.com/raskell-io/sango/blob/main/CONTRIBUTING.md">Contributing</a>
                 </div>
                 <div class="product-footer__col">
                     <h4>Support</h4>
@@ -921,6 +955,10 @@
 
     
     
+    
+
+    
+    
     <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m18 15-6-6-6 6"/>
@@ -933,6 +971,8 @@
     
     <script src="https://sango.raskell.io/js/theme.js" defer></script>
     <script src="https://sango.raskell.io/js/navigation.js" defer></script>
+    
+    
     <script src="https://sango.raskell.io/js/code.js" defer></script>
 
     

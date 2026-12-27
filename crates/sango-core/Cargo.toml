@@ -3,7 +3,7 @@ name = "sango-core"
 version = "0.1.0"
 edition = "2021"
 description = "Core analysis library for Sango edge diagnostics"
-license = "MIT OR Apache-2.0"
+license = "Apache-2.0"
 
 [dependencies]
 # HTML parsing

@@ -68,7 +68,7 @@ Sango helps you find these issues before they become incidents.
 ## Installation
 
 ```bash
-cargo install sango
+cargo install --git https://github.com/raskell-io/sango sango
 ```
 
 Or build from source:

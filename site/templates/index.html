@@ -65,7 +65,7 @@
         "Content intelligence and compression analysis"
     ],
     "downloadUrl": "https://github.com/raskell-io/sango/releases",
-    "installUrl": "https://getsango.raskell.io",
+    "installUrl": "https://github.com/raskell-io/sango#installation",
     "releaseNotes": "https://github.com/raskell-io/sango/releases",
     "softwareHelp": {
         "@type": "WebPage",
@@ -142,7 +142,7 @@
             "name": "How do I install Sango?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Install Sango by running: curl -fsSL getsango.raskell.io | sh. You can also download binaries directly from GitHub Releases."
+                "text": "Install Sango with Rust's package manager: cargo install --git https://github.com/raskell-io/sango sango. You can also build it from source."
             }
         },
         {
@@ -216,10 +216,10 @@
                     <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
                 </svg>
             </button>
-            <code aria-label="Installation command: curl -fsSL getsango.raskell.io | sh"><span class="product-install__cmd">curl -fsSL getsango.raskell.io | sh</span></code>
+            <code style="display: block; padding-right: 3.5rem" aria-label="Installation command: cargo install --git https://github.com/raskell-io/sango sango"><span class="product-install__cmd">cargo install --git https://github.com/raskell-io/sango sango</span></code>
         </div>
         <p class="product-install__alternatives">
-            Or download directly from <a href="https://github.com/raskell-io/sango/releases" rel="noopener" aria-label="Download from GitHub Releases">GitHub Releases</a>
+            Needs Rust. Or <a href="https://github.com/raskell-io/sango#installation" rel="noopener">build from source</a>
         </p>
     </div>
 </section>
@@ -713,7 +713,7 @@
 
     // Copy install command
     window.copyInstallCommand = function() {
-        const cmd = 'curl -fsSL getsango.raskell.io | sh';
+        const cmd = 'cargo install --git https://github.com/raskell-io/sango sango';
         navigator.clipboard.writeText(cmd).then(() => {
             const btn = document.querySelector('.product-install__copy-btn');
             btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
